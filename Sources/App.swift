@@ -6,6 +6,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     static var shared: AppDelegate?
     static let isAgent = CommandLine.arguments.contains("--agent")
+    static let isQuiet = CommandLine.arguments.contains("--quiet")     // essais : fenêtre derrière le travail, sans focus ni demande d'autorisation
     static let showNote = Notification.Name("fr.stephan.mpaste.show")
     var window: NSWindow?
     private var trustTimer: Timer?
@@ -29,7 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         refreshTrust()
         trustTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in MainActor.assumeIsolated { self.refreshTrust() } }
         if !Self.isAgent { showMain() }
-        if !PasteInterceptor.isTrusted(prompt: false) && !Self.isAgent { _ = PasteInterceptor.isTrusted(prompt: true) }
+        if !PasteInterceptor.isTrusted(prompt: false) && !Self.isAgent && !Self.isQuiet { _ = PasteInterceptor.isTrusted(prompt: true) }
     }
 
     static var isDev: Bool { (Bundle.main.bundleIdentifier ?? "").hasSuffix(".dev") }
@@ -42,12 +43,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func showMain() {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 620), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            w.title = "mPASTE"; w.isReleasedWhenClosed = false; w.contentView = NSHostingView(rootView: RootView()); w.center(); w.delegate = self
+            // Socle « Haut de la fenêtre » : une seule ligne avec les boutons de fenêtre, axe à 26 px (`placeButtons`).
+            // Pas de NSToolbar vide : sous macOS 27 son fond recouvre l'en-tête.
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 652), styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
+            w.title = "mPASTE"; w.titleVisibility = .hidden; w.titlebarAppearsTransparent = true
+            w.titlebarSeparatorStyle = .none
+            w.backgroundColor = NSColor(Socle.C.bg)
+            w.isReleasedWhenClosed = false; w.contentViewController = NSHostingController(rootView: RootView()); w.setContentSize(NSSize(width: 900, height: 652)); w.center(); w.delegate = self
             window = w
         }
-        NSApp.activate(ignoringOtherApps: true); window?.makeKeyAndOrderFront(nil)
+        if Self.isQuiet { window?.orderBack(nil); placeButtons(); return }
+        NSApp.activate(ignoringOtherApps: true); window?.makeKeyAndOrderFront(nil); placeButtons()
     }
+
+    /// Cale les trois boutons de fenêtre sur l'axe de l'en-tête (le système les replace à chaque mise en page).
+    func placeButtons() {
+        guard let w = window, !w.styleMask.contains(.fullScreen),
+              let close = w.standardWindowButton(.closeButton), let container = close.superview?.superview else { return }
+        let height: CGFloat = 52
+        container.frame = NSRect(x: 0, y: w.frame.height - height, width: w.frame.width, height: height)
+        close.superview?.frame = container.bounds
+        for (i, kind) in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].enumerated() {
+            guard let b = w.standardWindowButton(kind) else { continue }
+            b.setFrameOrigin(NSPoint(x: 20 + CGFloat(i) * 23, y: (height - b.frame.height) / 2))
+        }
+    }
+    func windowDidResize(_ n: Notification) { placeButtons() }
+    func windowDidBecomeKey(_ n: Notification) { placeButtons() }
+    func windowDidResignKey(_ n: Notification) { placeButtons() }
+    func windowDidExitFullScreen(_ n: Notification) { placeButtons() }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows f: Bool) -> Bool { showMain(); return true }

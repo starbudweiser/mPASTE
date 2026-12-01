@@ -25,6 +25,7 @@ struct RootView: View {
             }
         }
         .background(Socle.C.bg).foregroundStyle(Socle.C.text)
+        .ignoresSafeArea(.container, edges: .top)       // l'en-tête partage la ligne des boutons de fenêtre
         .frame(minWidth: 860, minHeight: 580)
     }
 
@@ -36,8 +37,8 @@ struct RootView: View {
             Text(store.enabled ? L.t("state.active") : L.t("state.paused")).socle(Socle.T.body).foregroundStyle(Socle.C.textMuted)
             Text("·").foregroundStyle(Socle.C.textSubtle)
             Text(L.t("state.count", store.count)).socle(Socle.T.labelStrong)
-            Button(store.enabled ? L.t("menu.pause") : L.t("menu.resume")) { store.enabled.toggle() }.buttonStyle(SocleButtonStyle(.secondary, height: 28))
-        }.padding(.horizontal, 16).frame(height: 46).background(Socle.C.surfaceRaised)
+            Button(store.enabled ? L.t("menu.pause") : L.t("menu.resume")) { store.enabled.toggle() }.buttonStyle(SocleButtonStyle(.secondary, height: 28)).fixedSize()
+        }.padding(.leading, 104).padding(.trailing, 18).frame(height: 52).background(Socle.C.surfaceRaised)
     }
 
     var sidebar: some View {
