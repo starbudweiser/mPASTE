@@ -32,7 +32,7 @@ Décisions : design **Socle standard** · service = **agent d'arrière-plan (Lau
 
 ## Build et livraison
 - Deux éditions : `com.starbudweiser.mpaste.dev` (essais) et `com.starbudweiser.mpaste` (ma version locale).
-- `build_all.sh mPASTE` (signature locale « sKYCRASH Local Signing », icône `.icns`), installation dans `~/Applications/Applications Personnelles`, ajout à la liste APPS.
+- `build_all.sh mPASTE` (signature Developer ID, icône `.icns`), installation dans `~/Applications/Applications Personnelles`, ajout à la liste APPS.
 - Hors Skyrim → collection **DESKTOP MAC TOOLKIT**. Dépôt privé `starbudweiser/mPASTE`, `release.sh` + notarisation seulement sur ta demande.
 - Tests : unitaires sur `CleanerPipeline`, essais pilotés en arrière-plan.
 
