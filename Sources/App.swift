@@ -27,16 +27,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         UpdateEngine.shared.configure(repo: "mPASTE", lang: { L.code }, brandName: "mPASTE")
         UpdateEngine.shared.autoInstall = { UserDefaults.standard.bool(forKey: "autoUpdate") }
         if !Self.isDev && !Self.isAgent { UpdateEngine.shared.start() }
+        SystemAccess.setUp(lang: { L.code }, why: L.table["perm.why"] ?? [])
         refreshTrust()
         trustTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in MainActor.assumeIsolated { self.refreshTrust() } }
         if !Self.isAgent { showMain() }
-        if !PasteInterceptor.isTrusted(prompt: false) && !Self.isAgent && !Self.isQuiet { _ = PasteInterceptor.isTrusted(prompt: true) }
+        if !SystemAccess.isFull && !Self.isAgent && !Self.isQuiet { SystemAccess.ask() }
     }
 
     static var isDev: Bool { (Bundle.main.bundleIdentifier ?? "").hasSuffix(".dev") }
 
     func refreshTrust() {
-        let t = PasteInterceptor.isTrusted(prompt: false)
+        let t = SystemAccess.isFull
         if Store.shared.trusted != t { Store.shared.trusted = t }
         if t { PasteInterceptor.shared.start() } else { PasteInterceptor.shared.stop() }
     }

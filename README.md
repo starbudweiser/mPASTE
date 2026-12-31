@@ -12,7 +12,7 @@
 
 ## Features (1.0)
 
-- **⌘V pastes plain text everywhere** (keyboard event interception, Accessibility permission); the original clipboard, formatting included, is restored right after. **⌥⌘V** pastes with formatting, **⌃⌥P** pauses.
+- **⌘V pastes plain text everywhere** (keyboard event interception; needs permission to control the Mac); the original clipboard, formatting included, is restored right after. **⌥⌘V** pastes with formatting, **⌃⌥P** pauses.
 - **Rules**: plain text, link tracking removal, extra spaces, straight quotes.
 - **Excluded apps**: Pages, Keynote and Numbers by default, editable list.
 - **System service**: background agent (user LaunchAgent, no administrator rights) that can be installed and uninstalled from the app; `mPASTE --service install|uninstall|status` on the command line.

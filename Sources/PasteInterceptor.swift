@@ -1,6 +1,6 @@
 // mPASTE — intercepte ⌘V : écrit une copie en texte brut nettoyé dans le presse-papiers, laisse le collage passer,
 // puis restaure le presse-papiers d'origine (mise en forme comprise). ⌥⌘V passe sans changement (collage avec mise en forme).
-// Nécessite l'autorisation Accessibilité.
+// Nécessite l'accès complet au Mac (SystemAccess.swift) : un accès limité à certaines apps n'intercepte aucune touche.
 import AppKit
 import ApplicationServices
 
@@ -12,15 +12,10 @@ final class PasteInterceptor {
     private let transient = NSPasteboard.PasteboardType("org.nspasteboard.TransientType")
     private let richTypes: [NSPasteboard.PasteboardType] = [.rtf, .rtfd, .html, .tiff, .png, .pdf, NSPasteboard.PasteboardType("public.url")]
 
-    static func isTrusted(prompt: Bool) -> Bool {
-        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: prompt] as CFDictionary
-        return AXIsProcessTrustedWithOptions(opts)
-    }
-
     @discardableResult
     func start() -> Bool {
         if tap != nil { return true }
-        guard Self.isTrusted(prompt: false) else { return false }
+        guard SystemAccess.isFull else { return false }
         let mask = CGEventMask(1 << CGEventType.keyDown.rawValue)
         let cb: CGEventTapCallBack = { _, type, event, _ in
             if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {

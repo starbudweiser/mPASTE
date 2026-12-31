@@ -2,7 +2,7 @@ import AppKit
 
 // `mPASTE --check-l10n` : chaque texte existe dans les quatre langues.
 if CommandLine.arguments.contains("--check-l10n") {
-    let p = L.problems()
+    let p = L.problems() + MainActor.assumeIsolated { SystemAccess.setUp(lang: { L.code }, why: L.table["perm.why"] ?? []); return SystemAccess.problems() }
     if p.isEmpty { print("OK : \(L.table.count) textes × 4 langues"); exit(0) }
     print("Textes incomplets : \(p.joined(separator: ", "))"); exit(1)
 }

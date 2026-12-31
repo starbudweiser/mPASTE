@@ -8,7 +8,7 @@ Décisions : design **Socle standard** · service = **agent d'arrière-plan (Lau
 ## Modules (`Sources/`)
 | Module | Rôle |
 |---|---|
-| `PasteInterceptor` | CGEventTap sur ⌘V / ⌥⌘V. Sur ⌘V : lit le presse-papiers, écrit une copie texte seul, laisse le collage passer, puis restaure l'original (rich) après ~150 ms. Demande l'autorisation Accessibilité. |
+| `PasteInterceptor` | CGEventTap sur ⌘V / ⌥⌘V. Sur ⌘V : lit le presse-papiers, écrit une copie texte seul, laisse le collage passer, puis restaure l'original (rich) après ~150 ms. Demande l'accès complet au Mac (`SystemAccess.swift`, module commun). |
 | `CleanerPipeline` | Chaîne de règles pures et testables : texte brut, retrait du pistage des URL (utm_*, fbclid, gclid…), espaces en trop, guillemets droits. |
 | `AppRules` | Exclusions par bundle id de l'appli au premier plan (Pages, Keynote…), mode « corps seulement » pour Mail. |
 | `Hotkeys` | ⌥⌘V (collage riche), ⌃⌥P (pause), réglables. |
@@ -28,7 +28,7 @@ Décisions : design **Socle standard** · service = **agent d'arrière-plan (Lau
 ## Service système
 - Installer : crée le plist (RunAtLoad, KeepAlive), `bootstrap`. Désinstaller : `bootout` + suppression du plist.
 - Aucune élévation de droits (agent utilisateur, pas de daemon root).
-- Si l'autorisation Accessibilité manque : bandeau dans l'appli + lien vers Réglages Système.
+- Si l'accès au Mac manque : bandeau dans l'appli et bouton vers Réglages Système. Depuis macOS 27.3, un panneau garde la marche à suivre à l'écran.
 
 ## Build et livraison
 - Deux éditions : `com.starbudweiser.mpaste.dev` (essais) et `com.starbudweiser.mpaste` (ma version locale).

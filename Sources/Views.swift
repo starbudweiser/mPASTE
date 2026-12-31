@@ -153,7 +153,7 @@ struct PermissionCard: View {
                 VStack(alignment: .leading, spacing: 1) { Text(L.t("perm.name")).socle(Socle.T.body); Text(L.t("perm.help")).socle(Socle.T.meta).foregroundStyle(Socle.C.textMuted) }
                 Spacer()
                 if store.trusted { Tag(text: L.t("perm.ok"), tone: Socle.C.success) }
-                else { Button(L.t("perm.open")) { _ = PasteInterceptor.isTrusted(prompt: true); NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!) }.buttonStyle(SocleButtonStyle(.primary, height: 28)) }
+                else { Button(L.t("perm.open")) { SystemAccess.request(opensPane: true) }.buttonStyle(SocleButtonStyle(.primary, height: 28)) }
             }.padding(.vertical, 4)
         }
     }

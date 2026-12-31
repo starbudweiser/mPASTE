@@ -54,7 +54,7 @@ d.add(title(("En bref", "At a glance"), ("Fiche technique", "Facts and limits"))
       table((["Sujet", "Détail"], ["Topic", "Detail"]),
             [(["Version", "1.0.5 · licence MIT"], ["Version", "1.0.5 · MIT license"]),
              (["Système", "macOS 14 ou plus"], ["System", "macOS 14 or later"]),
-             (["Autorisation", "Accessibilité (pour voir passer ⌘V)"], ["Permission", "Accessibility (to see ⌘V)"]),
+             (["Autorisation", "Contrôle du Mac (pour voir passer ⌘V)"], ["Permission", "Control of the Mac (to see ⌘V)"]),
              (["Langues", "français, anglais, espagnol, italien"], ["Languages", "French, English, Spanish, Italian"]),
              (["Apparence", "claire ou sombre, suit le système"], ["Appearance", "light or dark, follows the system"]),
              (["Origine", "inspiré de Pure Paste (Sindre Sorhus), sans code commun"], ["Origin", "inspired by Pure Paste (Sindre Sorhus), no shared code"])]) +

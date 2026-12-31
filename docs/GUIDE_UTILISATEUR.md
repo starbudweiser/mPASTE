@@ -7,10 +7,20 @@ mPASTE est une appli de barre de menus. Quand vous appuyez sur ⌘V, elle colle 
 ## Installation et autorisation
 
 1. Téléchargez `mPASTE.zip` depuis [les versions publiées](https://github.com/starbudweiser/mPASTE/releases), décompressez-le et placez l'appli dans Applications.
-2. Ouvrez mPASTE. macOS demande l'autorisation Accessibilité.
-3. Activez mPASTE dans Réglages Système ▸ Confidentialité et sécurité ▸ Accessibilité.
+2. Ouvrez mPASTE et donnez-lui l'autorisation de contrôler le Mac (voir ci-dessous).
 
 Sans cette autorisation, mPASTE ne voit pas ⌘V et ne change rien.
+
+### Autoriser le contrôle du Mac
+
+Avec macOS 27.3 ou plus récent, un petit panneau affiche les étapes. Cliquez sur « Ouvrir Réglages Système » : le volet « Ignorer les protections du système et des apps » s'ouvre et le panneau reste à côté.
+
+1. Cliquez sur +, puis sur mPASTE sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mPASTE ne verrait pas ⌘V.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avant macOS 27.3, activez mPASTE dans Réglages Système ▸ Confidentialité et sécurité ▸ Accessibilité. Une autorisation donnée avant la mise à jour vers macOS 27.3 reste valable.
 
 ## La fenêtre et le menu
 
@@ -67,8 +77,8 @@ En ligne de commande, avec l'exécutable de `mPASTE.app/Contents/MacOS` : `mPAST
 
 ## Dépannage
 
-- ⌘V garde la mise en forme : vérifiez la pause, l'interrupteur principal, les applis exclues et l'autorisation Accessibilité.
-- L'autorisation est accordée mais rien ne change : retirez mPASTE de la liste Accessibilité, ajoutez-le de nouveau et relancez-le.
+- ⌘V garde la mise en forme : vérifiez la pause, l'interrupteur principal, les applis exclues et l'autorisation de contrôler le Mac.
+- L'autorisation est accordée mais rien ne change : retirez mPASTE de la liste dans Réglages Système, ajoutez-le de nouveau et relancez-le.
 - Coller des fichiers dans le Finder : mPASTE peut ne coller que leur nom. Mettez en pause (⌃⌥P) avant.
 
 ## Licence et soutien

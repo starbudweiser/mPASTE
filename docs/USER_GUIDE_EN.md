@@ -7,10 +7,20 @@ mPASTE is a menu bar app. When you press ⌘V, it pastes the text without its fo
 ## Installation and permission
 
 1. Download `mPASTE.zip` from the [releases page](https://github.com/starbudweiser/mPASTE/releases), unzip it and move the app to Applications.
-2. Open mPASTE. macOS asks for the Accessibility permission.
-3. Turn mPASTE on in System Settings ▸ Privacy & Security ▸ Accessibility.
+2. Open mPASTE and give it permission to control the Mac (see below).
 
 Without this permission, mPASTE cannot see ⌘V and changes nothing.
+
+### Allow control of the Mac
+
+On macOS 27.3 or later, a small panel shows the steps. Click "Open System Settings": the "System & App Protection Override" pane opens and the panel stays beside it.
+
+1. Click +, then mPASTE under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mPASTE would not see ⌘V.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+Before macOS 27.3, turn mPASTE on in System Settings ▸ Privacy & Security ▸ Accessibility. A permission given before updating to macOS 27.3 stays valid.
 
 ## Window and menu
 
@@ -67,8 +77,8 @@ From the command line, using the executable in `mPASTE.app/Contents/MacOS`: `mPA
 
 ## Troubleshooting
 
-- ⌘V keeps the formatting: check for pause, the main switch, the excluded apps and the Accessibility permission.
-- Permission granted but nothing changes: remove mPASTE from the Accessibility list, add it again and reopen it.
+- ⌘V keeps the formatting: check for pause, the main switch, the excluded apps and the permission to control the Mac.
+- Permission granted but nothing changes: remove mPASTE from the list in System Settings, add it again and reopen it.
 - Pasting files in the Finder: mPASTE may paste only their name. Pause (⌃⌥P) first.
 
 ## License and support
