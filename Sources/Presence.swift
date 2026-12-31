@@ -31,8 +31,7 @@ final class Presence: NSObject {
     }
 
     @objc private func clicked() {
-        guard let button = item?.button else { return }
-        makeMenu().popUp(positioning: nil, at: NSPoint(x: 0, y: button.isFlipped ? button.bounds.maxY + 4 : -4), in: button)
+        item?.socleShow(makeMenu())
     }
 
     @objc private func open() { AppDelegate.shared?.showMain() }
